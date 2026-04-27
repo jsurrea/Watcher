@@ -434,6 +434,7 @@
 				CODE_SIGN_ENTITLEMENTS = WatcherWatch/WatcherWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q8DHSGTPAS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = WatcherWatch/Info.plist;
@@ -465,6 +466,7 @@
 				CODE_SIGN_ENTITLEMENTS = WatcherWatch/WatcherWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q8DHSGTPAS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = WatcherWatch/Info.plist;

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watcher — Live Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0a0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 32px;
+      border-bottom: 1px solid #1e2435;
+      background: #0d0f1a;
+    }
+
+    header h1 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.05em; }
+    header span.logo { font-size: 1.5rem; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 32px;
+      background: #0d0f1a;
+      border-bottom: 1px solid #1e2435;
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    main { padding: 24px 32px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #111827;
+      border: 1px solid #1e2435;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat-card .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+
+    .value.danger  { color: #ef4444; }
+    .value.warning { color: #f59e0b; }
+    .value.safe    { color: #22c55e; }
+    .value.neutral { color: #94a3b8; }
+
+    h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; color: #94a3b8; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #1e2435;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    thead tr { background: #111827; }
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #475569;
+      border-bottom: 1px solid #1e2435;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #0f1523;
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #111827; }
+
+    td { padding: 10px 14px; vertical-align: top; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-assault       { background: #450a0a; color: #fca5a5; }
+    .badge-fall          { background: #431407; color: #fdba74; }
+    .badge-stress        { background: #422006; color: #fcd34d; }
+    .badge-exercise      { background: #052e16; color: #86efac; }
+    .badge-false_positive{ background: #0c1a2e; color: #7dd3fc; }
+    .badge-unclear       { background: #1e1b4b; color: #a5b4fc; }
+
+    .alert-sent { color: #ef4444; font-weight: 600; }
+    .alert-no   { color: #334155; }
+
+    .conf-bar {
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 4px;
+      background: #1e2435;
+      width: 80px;
+    }
+    .conf-fill { height: 100%; border-radius: 2px; }
+
+    .mono { font-family: "SF Mono", "Fira Code", monospace; font-size: 0.78rem; color: #94a3b8; }
+
+    .reasoning {
+      max-width: 340px;
+      color: #64748b;
+      line-height: 1.45;
+      font-size: 0.78rem;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px;
+      color: #334155;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="logo">⌚</span>
+  <h1>WATCHER — Live Events</h1>
+</header>
+
+<div class="status-bar">
+  <div class="dot" id="dot"></div>
+  <span id="status-text">Connecting…</span>
+  <span style="margin-left:auto" id="last-refresh"></span>
+</div>
+
+<main>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="label">Total events</div>
+      <div class="value neutral" id="s-total">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Alerts sent</div>
+      <div class="value danger" id="s-alerts">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Danger detections</div>
+      <div class="value warning" id="s-danger">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">False positives</div>
+      <div class="value safe" id="s-fp">—</div>
+    </div>
+  </div>
+
+  <h2>Last 20 events</h2>
+
+  <div class="table-wrap">
+    <table id="events-table">
+      <thead>
+        <tr>
+          <th>Time (UTC)</th>
+          <th>Device</th>
+          <th>Type</th>
+          <th>Classification</th>
+          <th>Confidence</th>
+          <th>Alert</th>
+          <th>Reasoning</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="7" class="empty">Waiting for events…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  const POLL_INTERVAL = 2000;
+
+  function confColor(c) {
+    if (c >= 0.8) return '#ef4444';
+    if (c >= 0.6) return '#f59e0b';
+    return '#22c55e';
+  }
+
+  function renderRow(ev) {
+    const r = ev.claudeResult;
+    const ts = new Date(ev.payload.timestamp).toISOString().replace('T',' ').slice(0,19);
+    const confPct = Math.round(r.confidence * 100);
+    return `
+      <tr>
+        <td class="mono">${ts}</td>
+        <td class="mono">${ev.payload.deviceId.slice(0,12)}</td>
+        <td class="mono">${ev.payload.eventType}</td>
+        <td><span class="badge badge-${r.classification}">${r.classification}</span></td>
+        <td>
+          ${confPct}%
+          <div class="conf-bar"><div class="conf-fill" style="width:${confPct}%;background:${confColor(r.confidence)}"></div></div>
+        </td>
+        <td class="${ev.alertSent ? 'alert-sent' : 'alert-no'}">${ev.alertSent ? '🚨 YES' : '—'}</td>
+        <td class="reasoning">${escHtml(r.reasoning.slice(0, 200))}${r.reasoning.length > 200 ? '…' : ''}</td>
+      </tr>`;
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  let allTimeSeen = 0;
+
+  async function poll() {
+    try {
+      const resp = await fetch('/api/events/recent');
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const { events } = await resp.json();
+
+      document.getElementById('dot').style.background = '#22c55e';
+      document.getElementById('status-text').textContent = 'Live — polling every 2 s';
+      document.getElementById('last-refresh').textContent =
+        'Last refresh: ' + new Date().toISOString().slice(11,19) + ' UTC';
+
+      allTimeSeen = Math.max(allTimeSeen, events.length);
+
+      const alerts   = events.filter(e => e.alertSent).length;
+      const danger   = events.filter(e => ['assault','fall'].includes(e.claudeResult.classification)).length;
+      const fp       = events.filter(e => e.claudeResult.classification === 'false_positive').length;
+
+      document.getElementById('s-total').textContent  = allTimeSeen;
+      document.getElementById('s-alerts').textContent = alerts;
+      document.getElementById('s-danger').textContent = danger;
+      document.getElementById('s-fp').textContent     = fp;
+
+      const tbody = document.getElementById('table-body');
+      if (events.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">Waiting for events…</td></tr>';
+      } else {
+        tbody.innerHTML = events.map(renderRow).join('');
+      }
+    } catch (err) {
+      document.getElementById('dot').style.background = '#ef4444';
+      document.getElementById('status-text').textContent = 'Connection error — retrying…';
+    }
+  }
+
+  poll();
+  setInterval(poll, POLL_INTERVAL);
+</script>
+
+</body>
+</html>
