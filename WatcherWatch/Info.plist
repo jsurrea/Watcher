@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>WKApplication</key>
+    <true/>
+    <key>NSHealthShareUsageDescription</key>
+    <string>Watcher usa datos de salud para detectar señales de estrés y posibles emergencias durante una sesión de seguridad.</string>
+    <key>NSHealthUpdateUsageDescription</key>
+    <string>Watcher registra eventos de seguridad como entrenamientos protegidos.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Watcher analiza el movimiento para detectar caídas y forcejeos.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Watcher captura audio breve durante una alerta para que la IA pueda evaluar la situación.</string>
+    <key>WKBackgroundModes</key>
+    <array>
+        <string>workout-processing</string>
+    </array>
+</dict>
+</plist>

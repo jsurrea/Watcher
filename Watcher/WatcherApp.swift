@@ -1,17 +1,13 @@
-//
-//  WatcherApp.swift
-//  Watcher
-//
-//  Created by Sebastian Urrea on 26/04/26.
-//
-
 import SwiftUI
 
 @main
 struct WatcherApp: App {
+    @State private var phoneSession = PhoneSession()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(phoneSession)
         }
     }
 }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+        <key>UISceneConfigurations</key>
+        <dict/>
+    </dict>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~iPad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>NSHealthShareUsageDescription</key>
+    <string>Watcher usa datos de salud para detectar señales de estrés y posibles emergencias durante una sesión de seguridad.</string>
+    <key>NSHealthUpdateUsageDescription</key>
+    <string>Watcher registra eventos de seguridad como entrenamientos protegidos.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Watcher comparte tu ubicación con tus contactos de confianza al detectar una posible emergencia.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Watcher comparte tu ubicación con tus contactos de confianza al detectar una posible emergencia.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Watcher analiza el movimiento para detectar caídas y forcejeos.</string>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>fetch</string>
+    </array>
+</dict>
+</plist>
