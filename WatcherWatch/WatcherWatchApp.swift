@@ -8,6 +8,7 @@ struct WatcherWatchApp: App {
         WindowGroup {
             ContentView()
                 .environment(session)
+                .onAppear { session.activatePhoneSession() }
         }
     }
 }

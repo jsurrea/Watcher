@@ -83,6 +83,12 @@ class SafetySession {
         startMonitoringLoop()
     }
 
+    // MARK: - WCSession bootstrap (called at app launch)
+
+    func activatePhoneSession() {
+        phoneSession.activate()
+    }
+
     // MARK: - Debug
 
     func triggerTestEvent() async {
